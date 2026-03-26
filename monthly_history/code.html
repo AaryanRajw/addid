@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GentleHabit - Monthly History</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-error-container": "#93000a",
+              "on-background": "#1b1c1a",
+              "background": "#fbf9f6",
+              "on-surface-variant": "#41493f",
+              "surface-tint": "#336a35",
+              "secondary-fixed": "#f3e0c2",
+              "surface-container-highest": "#e4e2df",
+              "surface": "#fbf9f6",
+              "on-tertiary-container": "#662e12",
+              "on-secondary-fixed-variant": "#51452f",
+              "surface-dim": "#dbdad7",
+              "secondary-container": "#f0ddbf",
+              "on-secondary": "#ffffff",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary-fixed-variant": "#71361a",
+              "surface-container-high": "#eae8e5",
+              "primary-fixed-dim": "#99d595",
+              "primary-fixed": "#b4f2af",
+              "primary": "#336a35",
+              "on-surface": "#1b1c1a",
+              "on-primary-container": "#0e4918",
+              "secondary": "#6a5d45",
+              "tertiary-container": "#e69672",
+              "on-tertiary": "#ffffff",
+              "surface-bright": "#fbf9f6",
+              "on-error": "#ffffff",
+              "on-primary-fixed-variant": "#19511f",
+              "on-secondary-fixed": "#241a07",
+              "inverse-surface": "#30312f",
+              "surface-container-low": "#f5f3f0",
+              "outline": "#71796e",
+              "surface-variant": "#e4e2df",
+              "surface-container": "#efeeeb",
+              "primary-container": "#7db87a",
+              "on-primary-fixed": "#002205",
+              "error-container": "#ffdad6",
+              "tertiary": "#8e4d2e",
+              "tertiary-fixed-dim": "#ffb595",
+              "error": "#ba1a1a",
+              "on-secondary-container": "#6f6149",
+              "outline-variant": "#c1c9bc",
+              "on-tertiary-fixed": "#351000",
+              "on-primary": "#ffffff",
+              "secondary-fixed-dim": "#d6c4a7",
+              "inverse-on-surface": "#f2f0ed",
+              "inverse-primary": "#99d595",
+              "tertiary-fixed": "#ffdbcc"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif"],
+              "body": ["Plus Jakarta Sans"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            width: 390px;
+            height: 698px;
+            margin: 0 auto;
+            overflow: hidden;
+            background-color: #fbf9f6;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            font-size: 20px;
+        }
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+        }
+        .glass-nav {
+            backdrop-filter: blur(20px);
+        }
+        ::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface antialiased">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#fbf9f6]/80 backdrop-blur-xl flex items-center justify-between px-6 h-16 w-full">
+<div class="flex items-center space-x-4">
+<span class="material-symbols-outlined text-[#336a35] hover:opacity-80 transition-opacity transform active:scale-95 duration-200">notes</span>
+</div>
+<h1 class="font-['Noto_Serif'] font-semibold text-2xl tracking-tight text-[#1b1c1a]">GentleHabit</h1>
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-high border-2 border-primary-container/20">
+<img class="w-full h-full object-cover" data-alt="minimalist close-up portrait of a serene woman with soft natural lighting and warm neutral tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCufxsaLwEXFo38XomsFIaftM5B2c8xXNfVCMvr9VJ7Ht7XPBDG_-0qCYteICg6WzhWAKuR_-xX8KLdLkCidZzjQzRVOQAfMFQdVwKREwijoiowIyg1A-WBHKoJj-rhSueQkCgojRlgFIbZaVUsdEgq9JQdJaTrPJ6ymjhUe2zkGCiki220TspZVgosWlS5RpMi08TZY8FkX_HPG11p3UeVmhwck2AS2GgkQpg6i8aLe37clfS8U9POeVsyn1zHB5wBBEznz70iXy8"/>
+</div>
+</header>
+<main class="pt-20 pb-28 px-6 overflow-y-auto h-full">
+<!-- Month Selector & Header -->
+<section class="mb-8">
+<div class="flex items-center justify-between mb-2">
+<h2 class="font-headline text-2xl font-bold text-on-surface">September</h2>
+<div class="flex gap-2">
+<button class="p-2 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-colors transform active:scale-90">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="p-2 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-colors transform active:scale-90">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<p class="font-label text-sm text-on-surface-variant/70 tracking-wide">You completed 84% of your goals this month.</p>
+</section>
+<!-- Calendar Grid -->
+<section class="bg-surface-container-lowest rounded-lg p-5 mb-8 shadow-[0_20px_40px_rgba(44,44,44,0.04)]">
+<div class="calendar-grid mb-4">
+<div class="text-center font-label text-[10px] font-bold text-on-surface-variant/40">MON</div>
+<div class="text-center font-label text-[10px] font-bold text-on-surface-variant/40">TUE</div>
+<div class="text-center font-label text-[10px] font-bold text-on-surface-variant/40">WED</div>
+<div class="text-center font-label text-[10px] font-bold text-on-surface-variant/40">THU</div>
+<div class="text-center font-label text-[10px] font-bold text-on-surface-variant/40">FRI</div>
+<div class="text-center font-label text-[10px] font-bold text-on-surface-variant/40">SAT</div>
+<div class="text-center font-label text-[10px] font-bold text-on-surface-variant/40">SUN</div>
+</div>
+<div class="calendar-grid">
+<!-- Row 1 -->
+<div class="h-10 flex items-center justify-center text-xs text-on-surface-variant/20">28</div>
+<div class="h-10 flex items-center justify-center text-xs text-on-surface-variant/20">29</div>
+<div class="h-10 flex items-center justify-center text-xs text-on-surface-variant/20">30</div>
+<div class="h-10 flex items-center justify-center text-xs font-medium bg-surface-container-low rounded-full">1</div>
+<div class="h-10 flex items-center justify-center text-xs font-medium bg-primary-container/20 text-primary border border-primary-container/30 rounded-full">2</div>
+<div class="h-10 flex items-center justify-center text-xs font-medium bg-primary-container text-white shadow-sm rounded-full">3</div>
+<div class="h-10 flex items-center justify-center text-xs font-medium bg-primary-container text-white shadow-sm rounded-full">4</div>
+<!-- Row 2 -->
+<div class="h-10 flex items-center justify-center text-xs font-medium bg-primary-container/20 text-primary border border-primary-container/30 rounded-full">5</div>
+<div class="h-10 flex items-center justify-center text-xs font-medium bg-surface-container-low rounded-full">6</div>
+<div class="h-10 flex items-center justify-center text-xs font-medium bg-primary-container text-white shadow-sm rounded-full">7</div>
+<div class="h-10 flex items-center justify-center text-xs font-medium bg-primary-container text-white shadow-sm rounded-full">8</div>
+<div class="h-10 flex items-center justify-center text-xs font-medium bg-primary-container text-white shadow-sm rounded-full">9</div>
+<div class="h-10 flex items-center justify-center text-xs font-medium bg-primary-container/20 text-primary border border-primary-container/30 rounded-full">10</div>
+<div class="h-10 flex items-center justify-center text-xs font-medium bg-primary-container text-white shadow-sm rounded-full">11</div>
+<!-- Row 3 (Focus Day 14) -->
+<div class="h-10 flex items-center justify-center text-xs font-medium bg-primary-container text-white shadow-sm rounded-full">12</div>
+<div class="h-10 flex items-center justify-center text-xs font-medium bg-primary-container text-white shadow-sm rounded-full">13</div>
+<div class="h-10 flex items-center justify-center text-xs font-bold bg-white text-primary ring-2 ring-primary ring-offset-2 rounded-full">14</div>
+<div class="h-10 flex items-center justify-center text-xs font-medium bg-surface-container-low rounded-full">15</div>
+<div class="h-10 flex items-center justify-center text-xs font-medium bg-surface-container-low rounded-full">16</div>
+<div class="h-10 flex items-center justify-center text-xs font-medium bg-surface-container-low rounded-full">17</div>
+<div class="h-10 flex items-center justify-center text-xs font-medium bg-surface-container-low rounded-full">18</div>
+</div>
+</section>
+<!-- Daily Recap List -->
+<section class="space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="font-headline text-lg font-semibold text-on-surface">Recap • Sep 14</h3>
+<span class="font-label text-xs font-medium text-primary bg-primary-container/10 px-3 py-1 rounded-full">3 of 4 Done</span>
+</div>
+<div class="grid grid-cols-1 gap-3">
+<!-- Habit Item 1 -->
+<div class="group flex items-center p-4 bg-surface-container-low rounded-lg border-l-4 border-primary transition-all hover:bg-surface-container-lowest">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mr-4">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">eco</span>
+</div>
+<div class="flex-1">
+<h4 class="font-body text-[15px] font-semibold text-on-surface">Morning Meditation</h4>
+<p class="font-label text-xs text-on-surface-variant/60">15 minutes • 7:30 AM</p>
+</div>
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<!-- Habit Item 2 -->
+<div class="group flex items-center p-4 bg-surface-container-low rounded-lg border-l-4 border-primary transition-all hover:bg-surface-container-lowest">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mr-4">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+</div>
+<div class="flex-1">
+<h4 class="font-body text-[15px] font-semibold text-on-surface">Hydration Goal</h4>
+<p class="font-label text-xs text-on-surface-variant/60">2.5 Liters • All day</p>
+</div>
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<!-- Habit Item 3 (Missed) -->
+<div class="group flex items-center p-4 bg-surface-container-low/40 rounded-lg border-l-4 border-tertiary/30 transition-all hover:bg-surface-container-low">
+<div class="w-10 h-10 rounded-full bg-tertiary/10 flex items-center justify-center mr-4">
+<span class="material-symbols-outlined text-tertiary">menu_book</span>
+</div>
+<div class="flex-1">
+<h4 class="font-body text-[15px] font-semibold text-on-surface-variant/50 line-through">Deep Reading</h4>
+<p class="font-label text-xs text-on-surface-variant/40">30 minutes • 9:00 PM</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant/20">radio_button_unchecked</span>
+</div>
+</div>
+</section>
+<!-- Stats Card (Bento Style) -->
+<section class="mt-8 grid grid-cols-2 gap-4">
+<div class="bg-primary/5 p-5 rounded-lg border border-primary/10">
+<span class="material-symbols-outlined text-primary mb-2">auto_graph</span>
+<p class="font-headline text-2xl font-bold text-primary">12</p>
+<p class="font-label text-[10px] uppercase tracking-wider text-primary/60 font-bold">Day Streak</p>
+</div>
+<div class="bg-tertiary-container/10 p-5 rounded-lg border border-tertiary-container/20">
+<span class="material-symbols-outlined text-tertiary mb-2">stars</span>
+<p class="font-headline text-2xl font-bold text-tertiary">248</p>
+<p class="font-label text-[10px] uppercase tracking-wider text-tertiary/60 font-bold">Points Earned</p>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-md rounded-[3rem] z-50 bg-[#fbf9f6]/80 backdrop-blur-xl shadow-[0_20px_40px_rgba(44,44,44,0.04)] flex justify-around items-center px-4 py-2">
+<a class="flex items-center justify-center text-[#1b1c1a]/40 p-4 hover:text-[#336a35] transition-colors transform active:scale-90 transition-all duration-300" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+</a>
+<a class="flex items-center justify-center bg-gradient-to-br from-[#336a35] to-[#7db87a] text-white rounded-full p-4 scale-110 shadow-lg transform active:scale-90 transition-all duration-300" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">insights</span>
+</a>
+<a class="flex items-center justify-center text-[#1b1c1a]/40 p-4 hover:text-[#336a35] transition-colors transform active:scale-90 transition-all duration-300" href="#">
+<span class="material-symbols-outlined">settings</span>
+</a>
+</nav>
+</body></html>
